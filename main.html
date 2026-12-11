@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Study Break Arcade — GA, GK, Math &amp; Eng</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #0b1021;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(99, 102, 241, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 84% 86%, rgba(236, 72, 153, 0.18) 0%, transparent 42%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-game { font-family: 'Fredoka', 'Inter', sans-serif; }
+
+    .btn-3d {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.5) !important;
+    }
+
+    .hole {
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+    .hole:active { transform: scale(0.93); }
+
+    @keyframes popFloat {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(1.1); }
+    }
+    .pop-text {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      animation: popFloat 0.75s ease-out forwards;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
+  </style>
+</head>
+<body class="px-4 py-5 sm:py-8">
+
+  <div class="max-w-lg mx-auto">
+
+    <!-- Compact Header -->
+    <header class="flex items-center justify-between mb-5">
+      <div>
+        <h1 class="font-game text-2xl sm:text-3xl font-bold text-white leading-tight">🎮 Study Arcade</h1>
+        <p class="text-xs sm:text-sm text-indigo-300">Pick a subject or bonk your distractions!</p>
+      </div>
+      <button id="soundToggle" type="button" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-emerald-300 btn-3d shadow-[0_3px_0_0_#0f172a]" aria-label="Toggle sound">
+        🔊 SFX On
+      </button>
+    </header>
+
+    <!-- THE FOUR SUBJECT LINKS (2x2 Mobile-Friendly Grid) -->
+    <nav aria-label="Subject links" class="grid grid-cols-2 gap-3 mb-6">
+      <a href="ga.html" class="portal-link flex flex-col items-start justify-between p-4 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-slate-950 btn-3d shadow-[0_5px_0_0_#0e7490] min-h-[104px]">
+        <div class="w-full flex items-center justify-between">
+          <span class="text-2xl">📰</span>
+          <span class="text-[10px] font-extrabold uppercase bg-slate-950/15 px-2 py-0.5 rounded-full">ga.html</span>
+        </div>
+        <div class="mt-2">
+          <div class="font-game text-lg font-bold leading-tight">General Awareness</div>
+          <div class="text-[11px] font-semibold opacity-80">Before news gets old</div>
+        </div>
+      </a>
+
+      <a href="gk.html" class="portal-link flex flex-col items-start justify-between p-4 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950 btn-3d shadow-[0_5px_0_0_#047857] min-h-[104px]">
+        <div class="w-full flex items-center justify-between">
+          <span class="text-2xl">🌍</span>
+          <span class="text-[10px] font-extrabold uppercase bg-slate-950/15 px-2 py-0.5 rounded-full">gk.html</span>
+        </div>
+        <div class="mt-2">
+          <div class="font-game text-lg font-bold leading-tight">General Knowledge</div>
+          <div class="text-[11px] font-semibold opacity-80">Forts, rivers &amp; facts</div>
+        </div>
+      </a>
+
+      <a href="math.html" class="portal-link flex flex-col items-start justify-between p-4 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 btn-3d shadow-[0_5px_0_0_#b45309] min-h-[104px]">
+        <div class="w-full flex items-center justify-between">
+          <span class="text-2xl">🧮</span>
+          <span class="text-[10px] font-extrabold uppercase bg-slate-950/15 px-2 py-0.5 rounded-full">math.html</span>
+        </div>
+        <div class="mt-2">
+          <div class="font-game text-lg font-bold leading-tight">Mathematics</div>
+          <div class="text-[11px] font-semibold opacity-80">Raju's 47 watermelons</div>
+        </div>
+      </a>
+
+      <a href="eng.html" class="portal-link flex flex-col items-start justify-between p-4 rounded-2xl bg-gradient-to-br from-fuchsia-400 to-pink-500 text-slate-950 btn-3d shadow-[0_5px_0_0_#a21caf] min-h-[104px]">
+        <div class="w-full flex items-center justify-between">
+          <span class="text-2xl">📜</span>
+          <span class="text-[10px] font-extrabold uppercase bg-slate-950/15 px-2 py-0.5 rounded-full">eng.html</span>
+        </div>
+        <div class="mt-2">
+          <div class="font-game text-lg font-bold leading-tight">English</div>
+          <div class="text-[11px] font-semibold opacity-80">Slay silent letters</div>
+        </div>
+      </a>
+    </nav>
+
+    <!-- ONE SIMPLE GAME: BONK THE DISTRACTION -->
+    <main class="rounded-3xl bg-slate-900/90 border-2 border-indigo-500/40 p-4 sm:p-5 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="font-game text-xl font-bold text-white">🔨 Bonk The Distraction!</h2>
+          <p class="text-xs text-slate-400">Tap <span class="text-rose-300 font-semibold">Reels/Nap/Games</span> (+10). Spare <span class="text-emerald-300 font-semibold">Chai/Books</span> (-10)!</p>
+        </div>
+        <button id="startBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm btn-3d shadow-[0_4px_0_0_#047857] shrink-0">
+          ▶ Play
+        </button>
+      </div>
+
+      <!-- Scoreboard -->
+      <div class="grid grid-cols-3 gap-2 mb-3.5 text-center">
+        <div class="rounded-xl bg-slate-800 border border-slate-700 py-2">
+          <span class="block text-[10px] uppercase font-bold text-slate-400">Score</span>
+          <span id="scoreVal" class="font-game text-lg font-bold text-amber-300">0</span>
+        </div>
+        <div class="rounded-xl bg-slate-800 border border-slate-700 py-2">
+          <span class="block text-[10px] uppercase font-bold text-slate-400">Time</span>
+          <span id="timeVal" class="font-game text-lg font-bold text-cyan-300">20s</span>
+        </div>
+        <div class="rounded-xl bg-slate-800 border border-slate-700 py-2">
+          <span class="block text-[10px] uppercase font-bold text-slate-400">Best</span>
+          <span id="bestVal" class="font-game text-lg font-bold text-fuchsia-300">0</span>
+        </div>
+      </div>
+
+      <!-- Funny Status Message -->
+      <p id="statusMsg" class="text-center text-xs font-semibold text-amber-200 mb-3 min-h-[18px]">
+        Tap Play for a 20-second warm-up before studying!
+      </p>
+
+      <!-- 3x3 Arcade Grid -->
+      <div id="grid" class="grid grid-cols-3 gap-2.5"></div>
+    </main>
+
+  </div>
+
+  <script>
+    // ============== SIMPLE RETRO WEB AUDIO ==============
+    let audioCtx = null;
+    let sfxOn = true;
+
+    function beep(freq, dur = 0.09, type = 'square', vol = 0.07, delay = 0) {
+      if (!sfxOn) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + dur);
+      } catch (e) {}
+    }
+
+    function sfxGood() {
+      beep(880, 0.07, 'square', 0.06, 0);
+      beep(1320, 0.11, 'square', 0.06, 0.06);
+    }
+    function sfxBad() {
+      beep(210, 0.11, 'sawtooth', 0.07, 0);
+      beep(140, 0.15, 'sawtooth', 0.07, 0.09);
+    }
+    function sfxWin() {
+      [523, 659, 784, 1046].forEach((f, i) => beep(f, 0.12, 'triangle', 0.08, i * 0.08));
+    }
+
+    // ============== GAME STATE ==============
+    const BEST_KEY = 'study_arcade_best_v1';
+    const BAD_TARGETS = [
+      { emoji: '📱', label: 'Reels', bad: true },
+      { emoji: '😴', label: 'Nap', bad: true },
+      { emoji: '🎮', label: 'Games', bad: true },
+      { emoji: '🍕', label: 'Snack', bad: true }
+    ];
+    const GOOD_TARGETS = [
+      { emoji: '☕', label: 'Chai!', bad: false },
+      { emoji: '📚', label: 'Notes!', bad: false }
+    ];
+
+    let bestScore = 0;
+    try { bestScore = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0; } catch (e) {}
+
+    let playing = false;
+    let score = 0;
+    let timeLeft = 20;
+    let timerId = null;
+    let spawnId = null;
+    let holes = Array(9).fill(null);
+
+    const gridEl = document.getElementById('grid');
+    const scoreEl = document.getElementById('scoreVal');
+    const timeEl = document.getElementById('timeVal');
+    const bestEl = document.getElementById('bestVal');
+    const statusEl = document.getElementById('statusMsg');
+    const startBtn = document.getElementById('startBtn');
+    const soundToggle = document.getElementById('soundToggle');
+
+    bestEl.textContent = bestScore;
+
+    function popText(text, x, y, color) {
+      const el = document.createElement('span');
+      el.className = 'pop-text text-base';
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      el.style.color = color;
+      el.textContent = text;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 800);
+    }
+
+    function buildGrid() {
+      gridEl.innerHTML = '';
+      for (let i = 0; i < 9; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hole h-20 sm:h-24 rounded-2xl bg-slate-800/90 border-2 border-slate-700/80 flex flex-col items-center justify-center gap-0.5';
+        btn.innerHTML = '<span class="text-2xl opacity-25">🕳️</span><span class="text-[10px] font-bold text-slate-500">...</span>';
+        btn.addEventListener('click', (e) => handleTap(i, e));
+        gridEl.appendChild(btn);
+      }
+    }
+
+    function renderHole(i) {
+      const btn = gridEl.children[i];
+      if (!btn) return;
+      const item = holes[i];
+      if (!item) {
+        btn.className = 'hole h-20 sm:h-24 rounded-2xl bg-slate-800/90 border-2 border-slate-700/80 flex flex-col items-center justify-center gap-0.5';
+        btn.innerHTML = '<span class="text-2xl opacity-25">🕳️</span><span class="text-[10px] font-bold text-slate-500">...</span>';
+      } else if (item.bad) {
+        btn.className = 'hole h-20 sm:h-24 rounded-2xl bg-rose-500/20 border-2 border-rose-400 flex flex-col items-center justify-center gap-0.5 shadow-[0_0_14px_rgba(244,63,94,0.3)]';
+        btn.innerHTML = `<span class="text-3xl">${item.emoji}</span><span class="text-[11px] font-extrabold text-rose-200">${item.label}</span>`;
+      } else {
+        btn.className = 'hole h-20 sm:h-24 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 flex flex-col items-center justify-center gap-0.5 shadow-[0_0_14px_rgba(16,185,129,0.25)]';
+        btn.innerHTML = `<span class="text-3xl">${item.emoji}</span><span class="text-[11px] font-extrabold text-emerald-200">${item.label}</span>`;
+      }
+    }
+
+    function handleTap(i, e) {
+      if (!playing) return;
+      const item = holes[i];
+      if (!item) return;
+      holes[i] = null;
+      renderHole(i);
+
+      if (item.bad) {
+        score += 10;
+        sfxGood();
+        popText('+10 BONK!', e.clientX, e.clientY - 8, '#34d399');
+      } else {
+        score = Math.max(0, score - 10);
+        sfxBad();
+        popText('-10 OOPS!', e.clientX, e.clientY - 8, '#fb7185');
+      }
+      scoreEl.textContent = score;
+    }
+
+    function spawnOne() {
+      if (!playing) return;
+      const idx = Math.floor(Math.random() * 9);
+      const pool = Math.random() < 0.74 ? BAD_TARGETS : GOOD_TARGETS;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      holes[idx] = pick;
+      renderHole(idx);
+
+      setTimeout(() => {
+        if (holes[idx] === pick) {
+          holes[idx] = null;
+          renderHole(idx);
+        }
+      }, 920);
+    }
+
+    function endGame() {
+      playing = false;
+      clearInterval(timerId);
+      clearInterval(spawnId);
+      holes = Array(9).fill(null);
+      for (let i = 0; i < 9; i++) renderHole(i);
+
+      startBtn.disabled = false;
+      startBtn.textContent = '▶ Replay';
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestEl.textContent = bestScore;
+        try { localStorage.setItem(BEST_KEY, String(bestScore)); } catch (e) {}
+        sfxWin();
+        statusEl.textContent = `🎉 New Record: ${score}! Now go crush one of the 4 subjects above!`;
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 70, spread: 70, origin: { y: 0.65 } });
+        }
+      } else {
+        statusEl.textContent = `Time's up! Score: ${score}. Tap a subject link above to start studying!`;
+      }
+    }
+
+    startBtn.addEventListener('click', () => {
+      if (playing) return;
+      clearInterval(timerId);
+      clearInterval(spawnId);
+      playing = true;
+      score = 0;
+      timeLeft = 20;
+      holes = Array(9).fill(null);
+      for (let i = 0; i < 9; i++) renderHole(i);
+
+      scoreEl.textContent = '0';
+      timeEl.textContent = '20s';
+      statusEl.textContent = 'Bonk the distractions! Hands off the Chai!';
+      startBtn.disabled = true;
+      startBtn.textContent = '🔥 Go!';
+      beep(520, 0.08, 'triangle', 0.08);
+
+      spawnOne();
+      spawnId = setInterval(spawnOne, 500);
+      timerId = setInterval(() => {
+        timeLeft -= 1;
+        timeEl.textContent = `${timeLeft}s`;
+        if (timeLeft <= 0) endGame();
+      }, 1000);
+    });
+
+    soundToggle.addEventListener('click', () => {
+      sfxOn = !sfxOn;
+      soundToggle.textContent = sfxOn ? '🔊 SFX On' : '🔇 Muted';
+      soundToggle.className = sfxOn
+        ? 'px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-emerald-300 btn-3d shadow-[0_3px_0_0_#0f172a]'
+        : 'px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-rose-300 btn-3d shadow-[0_3px_0_0_#0f172a]';
+      if (sfxOn) beep(600, 0.06, 'triangle', 0.07);
+    });
+
+    document.querySelectorAll('.portal-link').forEach(a => {
+      a.addEventListener('click', () => sfxGood());
+    });
+
+    window.addEventListener('DOMContentLoaded', buildGrid);
+  </script>
+</body>
+</html>
